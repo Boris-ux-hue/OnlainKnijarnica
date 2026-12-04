@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Litera — Онлайн книжарница</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'bookstore/style.css' %}">
+    <script defer src="{% static 'bookstore/app.js' %}"></script>
+</head>
+<body>
+    <div class="announcement-bar">
+        <span class="announcement-star" aria-hidden="true">✦</span>
+        <span>Отвори книга. Открий нов свят.</span>
+        <span class="announcement-star" aria-hidden="true">✦</span>
+    </div>
+    <header class="site-header" id="top">
+        <div class="nav-shell">
+            <a class="brand" href="/" aria-label="Litera начална страница">
+                <span class="brand-mark">L</span>
+                <span>LITERA</span>
+            </a>
+            <nav class="main-nav" aria-label="Основна навигация">
+                <a class="active" href="#top" aria-current="page">Начало</a>
+                <a href="#catalog">Книги</a>
+                <a href="#categories">Категории</a>
+                <a href="#about">За нас</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="icon-button search-toggle" type="button" aria-label="Търсене">
+                    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"></circle><path d="m16 16 4 4"></path></svg>
+                </button>
+                <button class="icon-button favorites-toggle" type="button" aria-label="Показване на харесаните книги" aria-pressed="false" title="Харесани книги">
+                    <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path></svg>
+                </button>
+                <button class="cart-button" type="button" aria-label="Отвори кошницата" aria-haspopup="dialog" aria-controls="cart-dialog">
+                    <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 7H6"></path></svg>
+                    <span>Количка</span>
+                    <b id="cart-count">0</b>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+        <div class="cart-panel">
+            <div class="cart-heading">
+                <div>
+                    <p class="eyebrow">Вашите избрани заглавия</p>
+                    <h2 id="cart-title">Моята кошница</h2>
+                </div>
+                <button class="cart-close" type="button" aria-label="Затвори кошницата">×</button>
+            </div>
+            <div class="cart-items" id="cart-items"></div>
+            <p class="cart-empty" id="cart-empty" hidden>Кошницата е празна. Добавете книга от каталога.</p>
+            <div class="cart-summary">
+                <span>Общо</span>
+                <strong id="cart-total">0,00 лв.</strong>
+            </div>
+        </div>
+    </dialog>
+
+    <main>
+        <section class="hero">
+            <div class="hero-art" aria-hidden="true">
+                <div class="leaf leaf-one"></div>
+                <div class="leaf leaf-two"></div>
+                <div class="leaf leaf-three"></div>
+                <div class="hero-book hero-book-back"></div>
+                <div class="hero-book hero-book-main"><span>Истории,<br>които остават</span></div>
+            </div>
+            <div class="hero-copy">
+                <p class="eyebrow">Ново издание · 2026</p>
+                <h1>Намерете следващата си <em>любима история</em></h1>
+                <p class="hero-description">Открийте внимателно подбрани книги за всеки вкус — от вечни класики до най-новите издания.</p>
+                <div class="hero-actions">
+                    <a class="primary-button" href="#catalog">Разгледай колекцията <span>→</span></a>
+                    <a class="text-button" href="#categories">Виж категориите</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories" id="categories">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Подбрано за вас</p>
+                    <h2>Популярни категории</h2>
+                </div>
+                <a href="#catalog">Всички категории <span>→</span></a>
+            </div>
+            <div class="category-grid">
+                <button class="category-card selected" data-category="Всички"><span class="category-icon">✦</span><strong>Всички</strong><small>+500 заглавия</small></button>
+                <button class="category-card" data-category="Класика"><span class="category-icon">◫</span><strong>Класика</strong><small>128 заглавия</small></button>
+                <button class="category-card" data-category="Роман"><span class="category-icon">♡</span><strong>Романтика</strong><small>96 заглавия</small></button>
+                <button class="category-card" data-category="Фентъзи"><span class="category-icon">☾</span><strong>Фентъзи</strong><small>74 заглавия</small></button>
+                <button class="category-card" data-category="Философия"><span class="category-icon">◎</span><strong>Философия</strong><small>52 заглавия</small></button>
+            </div>
+        </section>
+
+        <section class="catalog" id="catalog">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Препоръчани заглавия</p>
+                    <h2>Бестселъри</h2>
+                </div>
+                <div class="search-wrap">
+                    <input id="book-search" type="search" placeholder="Търси книга или автор..." aria-label="Търсене на книга" autocomplete="off">
+                </div>
+            </div>
+            <div class="book-grid">
+                {% for book in books %}
+                <article class="book-card" data-category="{{ book.category }}" data-title="{{ book.title }} {{ book.author }}">
+                    <div class="book-cover cover-{{ book.cover }}">
+                        {% if book.badge %}<span class="badge">{{ book.badge }}</span>{% endif %}
+                        <button class="favorite" type="button" aria-label="Добави {{ book.title }} в любими" aria-pressed="false" data-title="{{ book.title }}">♡</button>
+                        <div class="cover-design">
+                            <span class="cover-kicker">LITERA</span>
+                            <span class="cover-ornament" aria-hidden="true"></span>
+                            <strong>{{ book.title }}</strong>
+                            <small>{{ book.author }}</small>
+                        </div>
+                    </div>
+                    <div class="book-info">
+                        <p class="book-category">{{ book.category }}</p>
+                        <h3>{{ book.title }}</h3>
+                        <p class="author">{{ book.author }}</p>
+                        <div class="book-bottom">
+                            <span class="price">{{ book.price|floatformat:2 }} лв.</span>
+                            <span class="rating">★ {{ book.rating }}</span>
+                            <button class="add-button" type="button" data-title="{{ book.title }}" data-price="{{ book.price }}">+</button>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            <p class="empty-state" id="empty-state" hidden>Няма намерени книги. Опитайте с друго търсене или категория.</p>
+        </section>
+    </main>
+
+    <section class="about" id="about">
+        <div class="about-inner">
+            <div class="about-copy">
+                <p class="eyebrow">Историята зад Litera</p>
+                <h2>Вярваме, че всяка добра книга намира своя читател.</h2>
+                <p>Litera е онлайн книжарница за хора, които обичат да откриват нови светове между кориците. Събрахме класики, съвременни романи и заглавия от различни жанрове, за да направим следващото ви книжно откритие по-лесно.</p>
+                <p>Независимо дали търсите позната история за препрочитане, нов автор или книга за подарък, тук можете спокойно да разгледате и да изберете това, което ви вдъхновява.</p>
+                <a class="about-link" href="#catalog">Открийте книга за вас <span>→</span></a>
+            </div>
+            <div class="about-visual" aria-label="Книгите отварят врати към нови светове">
+                <span class="about-visual-label">МЯСТО ЗА ДОБРИ ИСТОРИИ</span>
+                <span class="about-sun" aria-hidden="true"></span>
+                <div class="about-illustration" aria-hidden="true">
+                    <span class="about-book about-book-left"></span>
+                    <span class="about-book about-book-right"></span>
+                    <span class="about-bookmark"></span>
+                </div>
+                <div class="about-quote">
+                    <span class="about-quote-mark" aria-hidden="true">“</span>
+                    <p>Понякога едно ново любимо място е между кориците на книга.</p>
+                    <span class="about-quote-credit">ТВОЯТА СЛЕДВАЩА ИСТОРИЯ ТЕ ЧАКА</span>
+                </div>
+                <span class="about-visual-index">L · 01</span>
+            </div>
+            <div class="about-values">
+                <article class="about-value">
+                    <span class="about-value-icon" aria-hidden="true">✦</span>
+                    <h3>Подбрани истории</h3>
+                    <p>Съчетаваме любими класики и нови заглавия от разнообразни жанрове.</p>
+                </article>
+                <article class="about-value">
+                    <span class="about-value-icon" aria-hidden="true">♡</span>
+                    <h3>За всеки читател</h3>
+                    <p>От кратко бягство в друг свят до книга, която остава с вас дълго.</p>
+                </article>
+                <article class="about-value">
+                    <span class="about-value-icon" aria-hidden="true">☾</span>
+                    <h3>Радост от откриването</h3>
+                    <p>Помагаме ви да прелиствате, търсите и намирате следващото си любимо четиво.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <a class="brand footer-brand" href="#"><span class="brand-mark">L</span><span>LITERA</span></a>
+        <p>Книги, които вдъхновяват.</p>
+        <span>© 2026 Litera</span>
+    </footer>
+</body>
+</html>
